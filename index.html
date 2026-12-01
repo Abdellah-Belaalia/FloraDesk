@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/style.css" />
+    <title>FloraDesk</title>
+  </head>
+  <body class="bg-[#F3F6F0]">
+    <header
+      id="head"
+      class="bg-[#2F6B3F] sticky top-0 w-full h-fit border-b-2 border-white"
+    >
+      <div class="flex flex-row items-center gap-2 p-4">
+        <img
+          src="src/assets/image.png"
+          alt=""
+          class="w-14 h-auto rounded-2xl"
+        />
+        <h1 class="font-bold text-4xl text-white">FloraDesk</h1>
+      </div>
+    </header>
+
+    <main id="app" class="min-h-screen mt-2 p-4">
+      <h2 class="mb-4 text-2xl font-semibold px-2">Tableau de bord</h2>
+      <section
+        id="static"
+        class="flex flex-col h-auto md:flex-row lg:flex-row justify-between gap-2 mb-4"
+      >
+        <div class="bg-[#2F6B3F] w-full rounded-lg text-center">
+          <p id="count-refer" class="text-white mb-1 text-2xl font-bold">0</p>
+          <p class="text-white">Refecrence</p>
+        </div>
+        <div class="bg-[#2F6B3F] w-full rounded-lg text-center">
+          <p id="count-unit" class="text-white mb-1 text-2xl font-bold">0</p>
+          <p class="text-white">Unités en stock</p>
+        </div>
+        <div class="bg-[#2F6B3F] w-full rounded-lg text-center">
+          <p id="count-valeur" class="text-white mb-1 text-2xl font-bold">0</p>
+          <p class="text-white">Valeur du stock</p>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <section id="plants" class="lg:col-span-2 p-2 rounded-xl">
+          <div id="zone-none" class="hidden">aucun résultat</div>
+
+          <div id="haute-plant" class="flex flex-row justify-between mb-2">
+            <h2 class="px-1.5 py-2 text-2xl font-semibold text-black">
+              Mes plants
+            </h2>
+
+            <button
+              id="ajouter"
+              class="md:hidden lg:hidden px-3 py-2 bg-[#2F6B3F] rounded-full text-white font-bold"
+            >
+              +
+            </button>
+
+            <button
+              id="ajouter"
+              class="hidden md:block px-1.5 py-2 bg-[#2F6B3F] rounded-lg text-white"
+            >
+              + Ajouter une plante
+            </button>
+          </div>
+          <div
+            id="options"
+            class="flex flex-col md:flex-row justify-between gap-3 mt-4 mb-4"
+          >
+            <input
+              id="search-bar"
+              type="text"
+              class="w-full bg-white p-2 border border-[#D5E0D5] rounded-lg outline-none"
+              placeholder="Rechercher"
+            />
+            <!-- <div id="categories" class="flex flex-wrap md:flex-row lg:flex-row gap-2 w-full py-2 px-3"> -->
+            <!--option of categories-->
+            <select
+              name="categories"
+              id="categories"
+              class="w-full bg-white p-2 border border-[#D5E0D5] rounded-lg"
+            >
+              <option value="" selected disabled hidden>Categories</option>
+              <option value="">1</option>
+              <option value="">2</option>
+              <option value="">3</option>
+              <option value="">4</option>
+            </select>
+
+            <!--Trier option-->
+            <select
+              name="trier"
+              id="trier"
+              class="w-full bg-white p-2 border border-[#D5E0D5] rounded-lg"
+            >
+              <option value="" selected disabled hidden>Trier par</option>
+              <option value="">1</option>
+              <option value="">2</option>
+              <option value="">3</option>
+            </select>
+          </div>
+
+          <div
+            class="card-space grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full h-fit gap-4"
+          >
+            <!--plants cards-->
+            <!--card injection-->
+            <div class="card px-3 py-2 bg-white rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="object-cover w-full h-32 rounded-2xl"
+              />
+              <div class="plant-info">
+                <h3 class="font-bold">Menthe Verte</h3>
+                <p class="flex justify-between items-center">
+                  SN: Mentha spicata
+                  <span
+                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                  >
+                    Aromatique
+                  </span>
+                </p>
+                <div>
+                  <button></button>
+                  <i class="fa fa-trash"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="card px-3 py-2 bg-white rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="object-cover w-full h-32 rounded-2xl"
+              />
+              <div class="plant-info">
+                <h3 class="font-bold">Menthe Verte</h3>
+                <p class="flex justify-between items-center">
+                  SN: Mentha spicata
+                  <span
+                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                  >
+                    Aromatique
+                  </span>
+                </p>
+                <div>
+                  <button></button>
+                  <i class="fa fa-trash"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="card px-3 py-2 bg-white rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="object-cover w-full h-32 rounded-2xl"
+              />
+              <div class="plant-info">
+                <h3 class="font-bold">Menthe Verte</h3>
+                <p class="flex justify-between items-center">
+                  SN: Mentha spicata
+                  <span
+                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                  >
+                    Aromatique
+                  </span>
+                </p>
+                <div>
+                  <button></button>
+                  <i class="fa fa-trash"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="card px-3 py-2 bg-white rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="object-cover w-full h-32 rounded-2xl"
+              />
+              <div class="plant-info">
+                <h3 class="font-bold">Menthe Verte</h3>
+                <p class="flex justify-between items-center">
+                  SN: Mentha spicata
+                  <span
+                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                  >
+                    Aromatique
+                  </span>
+                </p>
+                <div>
+                  <button></button>
+                  <i class="fa fa-trash"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="card px-3 py-2 bg-white rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="object-cover w-full h-32 rounded-2xl"
+              />
+              <div class="plant-info">
+                <h3 class="font-bold">Menthe Verte</h3>
+                <p class="flex justify-between items-center">
+                  SN: Mentha spicata
+                  <span
+                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                  >
+                    Aromatique
+                  </span>
+                </p>
+                <div>
+                  <button></button>
+                  <i class="fa fa-trash"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="card px-3 py-2 bg-white rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+                alt=""
+                class="object-cover w-full h-32 rounded-2xl"
+              />
+              <div class="plant-info">
+                <h3 class="font-bold">Menthe Verte</h3>
+                <p class="flex justify-between items-center">
+                  SN: Mentha spicata
+                  <span
+                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                  >
+                    Aromatique
+                  </span>
+                </p>
+                <div>
+                  <button></button>
+                  <i class="fa fa-trash"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="weather" class="order-first lg:order-0 lg:col-span-1">
+          <div class="bg-white rounded-xl p-4 border border-[#D5E0D5]">
+            <h2 class="text-xl font-bold text-[#2F6B3F]">
+              Météo de la pépinière
+            </h2>
+
+            <div id="meteo-recherche" class="flex gap-2 mt-2">
+              <input
+                id="meteo-bar"
+                type="text"
+                class="w-full bg-white p-2 border border-[#D5E0D5] rounded-lg outline-none"
+                placeholder="Rechercher"
+              />
+
+              <button class="px-3 py-2 bg-[#2F6FA8] text-white rounded-lg">
+                Voir
+              </button>
+            </div>
+
+            <div id="result-meteo" class="pt-3">
+              <p id="ville" class="font-bold text-3xl my-4">SAFI</p>
+              <p id="temp" class="text-2xl font-bold text-blue-500 my-2">
+                24C°
+              </p>
+              <p id="vent" class="font-bold text-xl my-2">Vent :<span class="mx-2">0</span></p>
+              <p id="pluie" class="text-xl font-bold my-2">
+                pluie :<span class="mx-2">0</span>
+              </p>
+              <p id="message" class="text-xl border-t border-[#BBD6EE] pt-3">Temps sec : Arroser les plants</p>
+            </div>
+
+          </div>
+
+        </section>
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="bg-[#2F6B3F] w-full h-fit mt-auto">
+      <div class="p-2">
+        <span class="font-bold text-2xl text-white">FloraDesk</span>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
