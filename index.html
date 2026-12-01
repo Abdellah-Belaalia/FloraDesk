@@ -4,8 +4,11 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="src/style.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="src/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
     <title>FloraDesk</title>
   </head>
   <body class="bg-[#F3F6F0]">
@@ -54,9 +57,11 @@
 
             <button
               id="ajouter"
-              class="rounded-full md:rounded-lg px-3 py-2 bg-[#2F6B3F] text-white font-bold flex gap-2"
+              class="rounded-full md:rounded-lg px-3 py-2.5 bg-[#2F6B3F] text-white font-bold flex gap-2"
             >
-              +<span class="hidden md:block lg:block font-normal">Ajouter une plante</span>
+              +<span class="hidden md:block lg:block font-normal"
+                >Ajouter une plante</span
+              >
             </button>
           </div>
           <div
@@ -117,99 +122,32 @@
                     Aromatique
                   </span>
                 </p>
-                <div class="chiffre flex justify-between mt-2">
-                  <p class="prix font-bold text-lg">25 DH</p>
-                  <p class="stock italic text-lg">40 en stock</p>
-                  <div class="flex flex-row gap-2">
-                    <button class="edit-btn bg-green-600 rounded-xl h-8 w-8"><i class='far fa-edit text-white'></i></button>
-                    <button class="delete-btn bg-red-600 rounded-xl h-8 w-8"><i class='far fa-trash-alt text-white'></i></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                <div
+                  class="chiffre flex justify-between mt-2 lg:flex-wrap gap-4"
+                >
+                  <p
+                    class="prix font-bold text-lg text-nowrap w-full lg:w-fit xl:w-fit"
                   >
-                    Aromatique
-                  </span>
-                </p>
-                <div class="chiffre flex justify-between mt-2">
-                  <p class="prix font-bold text-lg">25 DH</p>
-                  <p class="stock italic text-lg">40 en stock</p>
-                  <div class="flex flex-row gap-2">
-                    <button class="edit-btn bg-green-600 rounded-xl h-8 w-8"><i class='far fa-edit text-white'></i></button>
-                    <button class="delete-btn bg-red-600 rounded-xl h-8 w-8"><i class='far fa-trash-alt text-white'></i></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                    25 DH
+                  </p>
+                  <p
+                    class="stock italic text-lg text-nowrap w-full lg:w-fit xl:w-fit"
                   >
-                    Aromatique
-                  </span>
-                </p>
-                <div class="chiffre flex justify-between mt-2">
-                  <p class="prix font-bold text-lg">25 DH</p>
-                  <p class="stock italic text-lg">40 en stock</p>
-                  <div class="flex flex-row gap-2">
-                    <button class="edit-btn bg-green-600 rounded-xl h-8 w-8"><i class='far fa-edit text-white'></i></button>
-                    <button class="delete-btn bg-red-600 rounded-xl h-8 w-8"><i class='far fa-trash-alt text-white'></i></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
+                    40 en stock
+                  </p>
+                  <div
+                    class="flex flex-row gap-2 lg:justify-around w-full md:justify-end"
                   >
-                    Aromatique
-                  </span>
-                </p>
-                <div class="chiffre flex justify-between mt-2">
-                  <p class="prix font-bold text-lg">25 DH</p>
-                  <p class="stock italic text-lg">40 en stock</p>
-                  <div class="flex flex-row gap-2">
-                    <button class="edit-btn bg-green-600 rounded-xl h-8 w-8"><i class='far fa-edit text-white'></i></button>
-                    <button class="delete-btn bg-red-600 rounded-xl h-8 w-8"><i class='far fa-trash-alt text-white'></i></button>
+                    <button class="edit-btn bg-green-600 rounded-xl h-8 w-8">
+                      <i class="far fa-edit text-white"></i>
+                    </button>
+                    <button class="delete-btn bg-red-600 rounded-xl h-8 w-8">
+                      <i class="far fa-trash-alt text-white"></i>
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
-            
           </div>
         </section>
 
@@ -237,17 +175,18 @@
               <p id="temp" class="text-2xl font-bold text-blue-500 my-2">
                 24C°
               </p>
-              <p id="vent" class="font-bold text-xl my-2">Vent :<span class="mx-2">0</span></p>
+              <p id="vent" class="font-bold text-xl my-2">
+                Vent :<span class="mx-2">0</span>
+              </p>
               <p id="pluie" class="text-xl font-bold my-2">
                 pluie :<span class="mx-2">0</span>
               </p>
-              <p id="message" class="text-xl border-t border-[#BBD6EE] pt-3">Temps sec : Arroser les plants</p>
+              <p id="message" class="text-xl border-t border-[#BBD6EE] pt-3">
+                Temps sec : Arroser les plants
+              </p>
             </div>
-
           </div>
-
         </section>
-
       </div>
     </main>
 
