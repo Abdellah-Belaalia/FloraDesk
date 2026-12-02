@@ -148,7 +148,7 @@ export function creationPopup() {
         "z-50"
     )
 
-    popup.innerHTML = ` <form action="form-ajouter" class="flex flex-col w-full maw-w-md gap-2 p-6 bg-white border border-[#D5E0D5] rounded-2xl max-h-[90vh] overflow-y-auto">
+    popup.innerHTML = ` <form id="form-ajouter" class="flex flex-col w-1/2 maw-w-md gap-2 p-6 bg-white border border-[#D5E0D5] rounded-2xl max-h-[90vh] overflow-y-auto">
   <h2 class="text-xl font-bold text- mb-2 text-[#2F6B3F]">Ajouter une plante</h2>
 
   <input type="text" id="name" placeholder="Nom commun" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
@@ -168,7 +168,7 @@ export function creationPopup() {
 
   <div class="flex justify-end gap-2 mt-2">
     <button type="button" id="btn-annuler" class="px-4 py-2 rounded-lg bg-gray-200 font-semibold">Annuler</button>
-    <button type="submit" class="px-4 py-2 rounded-lg bg-[#2F6B3F] font-semibold text-white">Annuler</button>
+    <button type="submit" class="px-4 py-2 rounded-lg bg-[#2F6B3F] font-semibold text-white">Ajouter</button>
   </div>
 
 </form>
@@ -190,7 +190,7 @@ export function popupAjouter(plants) {
         const popup = creationPopup();
 
         popup.querySelectorAll("input").forEach((i)=>{
-            i.addEventListener("input", ()=> validForm())
+            i.addEventListener("input", ()=> valideForm())
         })
 
         const btnAnnuler = document.getElementById('btn-annuler')
