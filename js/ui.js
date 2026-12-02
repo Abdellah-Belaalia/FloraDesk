@@ -1,4 +1,4 @@
-import { validForm } from "./validation.js"
+import { valideForm } from "./validation.js"
 import { createPlant, deletePlant } from "./data.js"
 
 function cardHead(plant){
@@ -125,7 +125,7 @@ export function setupCard(plants){
         const plantId = card.dataset.id;
 
         if(action === "delete"){
-            const confirm = confirm("Voulez-vous supprimer cette plant")
+            const confirm = window.confirm("Voulez-vous supprimer cette plant");
             if(confirm){
                 deletePlant(plants, plantId)
             }
