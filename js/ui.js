@@ -266,3 +266,28 @@ export function popModifier(plants, plantId) {
         }
     })
 }
+
+export function rendreCategories(plants) {
+    const selecteCategory = document.getElementById('categories')
+    if (!selecteCategory) return;
+
+    selecteCategory.textContent = ""
+
+    const defaultOption = document.createElement("option")
+    defaultOption.value = ""
+    defaultOption.textContent = "Toutes les catégories"
+    selecteCategory.appendChild(defaultOption)
+
+    const categorie = []
+
+    plants.forEach((plant) => {
+        if (!categorie.includes(plant.category)) {
+            categorie.push(plant.category)
+
+            const option = document.createElement("option")
+            option.value = plant.category
+            option.textContent = plant.category
+            selecteCategory.appendChild(option)
+        };
+    });
+}
