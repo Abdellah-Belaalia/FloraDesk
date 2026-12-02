@@ -8,17 +8,22 @@ export async function getData() {
         const res = await fetch("./data/plants.json");
         if (!res.ok) {
             if(res.status === 404){
-                throw new Error("Plant introuvable")
+                throw new Error("Plant introuvable (404)")
             }
-            if(res.status === 500){
-                throw new Error("Serveur cassé, essayer utlerieurement")
+            else if(res.status === 500){
+                throw new Error("Serveur cassé, essayer utlerieurement (500)")
+            }
+            else{
+                throw new Error(`Erreur HTTP : ${res.status}`)
             }
         }
         const data = await res.json()
         console.log(data)
         saveStorage(data);
+        return data
     }
     catch (error){
         console.log(error)
+        return [];
     }
 }
