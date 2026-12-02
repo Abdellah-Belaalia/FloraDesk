@@ -32,3 +32,14 @@ export function createPlant(plants){
 
     return true;
 }
+
+
+export function deletePlant(plants, id){
+    const plantIndex = plants.findIndex((plant)=> plant.id === id)
+
+    if(plantIndex !== -1){
+        plants.splice(plantIndex, 1)
+        saveStorage(plants)
+        rendrePlant(plants)
+    }
+}
