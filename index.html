@@ -5,12 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="src/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
     <title>FloraDesk</title>
   </head>
   <body class="bg-[#F3F6F0]">
     <header
       id="head"
-      class="bg-[#2F6B3F] sticky top-0 w-full h-fit border-b-2 border-white"
+      class="bg-[#2F6B3F] sticky top-0 z-50 w-full h-fit border-b-2 border-white"
     >
       <div class="flex flex-row items-center gap-2 p-4">
         <img
@@ -53,16 +57,11 @@
 
             <button
               id="ajouter"
-              class="md:hidden lg:hidden px-3 py-2 bg-[#2F6B3F] rounded-full text-white font-bold"
+              class="rounded-full md:rounded-lg px-3 py-2.5 bg-[#2F6B3F] text-white font-bold flex gap-2"
             >
-              +
-            </button>
-
-            <button
-              id="ajouter"
-              class="hidden md:block px-1.5 py-2 bg-[#2F6B3F] rounded-lg text-white"
-            >
-              + Ajouter une plante
+              +<span class="hidden md:block lg:block font-normal"
+                >Ajouter une plante</span
+              >
             </button>
           </div>
           <div
@@ -75,7 +74,6 @@
               class="w-full bg-white p-2 border border-[#D5E0D5] rounded-lg outline-none"
               placeholder="Rechercher"
             />
-            <!-- <div id="categories" class="flex flex-wrap md:flex-row lg:flex-row gap-2 w-full py-2 px-3"> -->
             <!--option of categories-->
             <select
               name="categories"
@@ -107,143 +105,6 @@
           >
             <!--plants cards-->
             <!--card injection-->
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
-                  >
-                    Aromatique
-                  </span>
-                </p>
-                <div>
-                  <button></button>
-                  <i class="fa fa-trash"></i>
-                </div>
-              </div>
-            </div>
-
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
-                  >
-                    Aromatique
-                  </span>
-                </p>
-                <div>
-                  <button></button>
-                  <i class="fa fa-trash"></i>
-                </div>
-              </div>
-            </div>
-
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
-                  >
-                    Aromatique
-                  </span>
-                </p>
-                <div>
-                  <button></button>
-                  <i class="fa fa-trash"></i>
-                </div>
-              </div>
-            </div>
-
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
-                  >
-                    Aromatique
-                  </span>
-                </p>
-                <div>
-                  <button></button>
-                  <i class="fa fa-trash"></i>
-                </div>
-              </div>
-            </div>
-
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
-                  >
-                    Aromatique
-                  </span>
-                </p>
-                <div>
-                  <button></button>
-                  <i class="fa fa-trash"></i>
-                </div>
-              </div>
-            </div>
-
-            <div class="card px-3 py-2 bg-white rounded-xl">
-              <img
-                src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                alt=""
-                class="object-cover w-full h-32 rounded-2xl"
-              />
-              <div class="plant-info">
-                <h3 class="font-bold">Menthe Verte</h3>
-                <p class="flex justify-between items-center">
-                  SN: Mentha spicata
-                  <span
-                    class="bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold"
-                  >
-                    Aromatique
-                  </span>
-                </p>
-                <div>
-                  <button></button>
-                  <i class="fa fa-trash"></i>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -271,17 +132,18 @@
               <p id="temp" class="text-2xl font-bold text-blue-500 my-2">
                 24C°
               </p>
-              <p id="vent" class="font-bold text-xl my-2">Vent :<span class="mx-2">0</span></p>
+              <p id="vent" class="font-bold text-xl my-2">
+                Vent :<span class="mx-2">0</span>
+              </p>
               <p id="pluie" class="text-xl font-bold my-2">
                 pluie :<span class="mx-2">0</span>
               </p>
-              <p id="message" class="text-xl border-t border-[#BBD6EE] pt-3">Temps sec : Arroser les plants</p>
+              <p id="message" class="text-xl border-t border-[#BBD6EE] pt-3">
+                Temps sec : Arroser les plants
+              </p>
             </div>
-
           </div>
-
         </section>
-        
       </div>
     </main>
 
@@ -294,3 +156,5 @@
     <script type="module" src="js/main.js"></script>
   </body>
 </html>
+
+
