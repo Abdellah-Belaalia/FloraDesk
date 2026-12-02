@@ -164,7 +164,7 @@ export function creationPopup() {
   <input type="text" id="quantity" placeholder="Quantité en stock" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
   <p id="errorQuantity" class="text-red-500"></p>
   <input type="text" id="image" placeholder="URL image (optionnelle)" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
-  <p id="errorQuantity" class="text-red-500"></p>
+  <p id="errorImage" class="text-red-500"></p>
 
   <div class="flex justify-end gap-2 mt-2">
     <button type="button" id="btn-annuler" class="px-4 py-2 rounded-lg bg-gray-200 font-semibold">Annuler</button>

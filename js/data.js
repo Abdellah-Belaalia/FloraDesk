@@ -11,7 +11,7 @@ export function createPlant(plants){
     const scientificName = document.getElementById("scientificName").value.trim()
     const category = document.getElementById("category").value.trim()
     const exposition = document.getElementById("exposition").value.trim()
-    const prix = document.getElementById("prix").value.trim()
+    const price = document.getElementById("prix").value.trim()
     const quantity = document.getElementById("quantity").value.trim()
     const image = document.getElementById("image").value.trim()
 
@@ -21,7 +21,7 @@ export function createPlant(plants){
         scientificName,
         category,
         exposition,
-        prix,
+        price,
         quantity,
         image : image || DEFAULT_IMG
     };

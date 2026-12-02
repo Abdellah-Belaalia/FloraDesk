@@ -1,8 +1,8 @@
 export function valideForm() {
-    const regexName = /^[A-Za-zÀ-ÿ0-9\s-]{2,30}$/;
-    const regexScientific = /^[A-Za-zÀ-ÿ0-9\s-]{2,50}$/;
-    const regexCategory = /^[A-Za-z\s-]{8,40}$/;
-    const regexExposition = /^[A-Za-zÀ-ÿ\s]{8,40}$/;
+    const regexName = /^[A-Za-zÀ-ÿ0-9\s-]{4,30}$/;
+    const regexScientific = /^[A-Za-zÀ-ÿ0-9\s-]{4,50}$/;
+    const regexCategory = /^[A-Za-zÀ-ÿ\s-]{4,40}$/;
+    const regexExposition = /^[A-Za-zÀ-ÿ\s-]{4,40}$/;
     const regexQuantity = /^\d+$/;
     const regexPrice = /^(?!0(\.0+)?$)\d+(\.\d{1,3)?$/;
     const regexUrl = /^(https?:\/\/(?:[A-Za-z0-9-.]+\.)+[A-Za-z]{2,}(?::\d{1,5})?(?:[\/?#]\S*)?)?$/;
@@ -18,7 +18,7 @@ export function valideForm() {
     const errorNom = document.getElementById('errorNom')
     const errorScientific = document.getElementById('errorScientific')
     const errorCategory = document.getElementById('errorCategory')
-    const errorexposition = document.getElementById('errorexposition')
+    const errorExposition = document.getElementById('errorExposition')
     const errorPrix = document.getElementById('errorPrix')
     const errorQuantity = document.getElementById('errorQuantity')
     const errorImage = document.getElementById('errorImage')
@@ -47,9 +47,9 @@ export function valideForm() {
     }
 
     if (regexExposition.test(exposition.value.trim())) {
-        errorexposition.textContent = ""
+        errorExposition.textContent = ""
     } else {
-        errorexposition.textContent = "Entrer un nom valid";
+        errorExposition.textContent = "Entrer un nom valid";
         valide = false;
     }
 
