@@ -1,18 +1,19 @@
 import { valideForm } from "./validation.js"
-import { createPlant, deletePlant } from "./data.js"
+import { createPlant, deletePlant, editPlant } from "./data.js"
+// import { saveStorage } from "./storage.js"
 
-function cardHead(plant){
+function cardHead(plant) {
     const head = document.createElement("div");
     head.className = "relative"
 
     const img = document.createElement("img")
     img.src = plant.image;
-    img.alt = plant.image;
+    img.alt = plant.name;
     img.className = "object-cover w-full h-32 rounded-2xl"
 
     head.appendChild(img)
 
-    if(plant.quantity <= 5){
+    if (plant.quantity <= 5) {
         const badge = document.createElement("span")
         badge.textContent = "Stock critique";
         badge.className = "absolute top-2 right-2 bg-red-600 text-white text-xs px-2 py-1 rounded-lg font-semibold"
@@ -24,7 +25,7 @@ function cardHead(plant){
 
 }
 
-function cardButtons(){
+function cardButtons() {
     const btnDiv = document.createElement("div");
     btnDiv.className = "flex flex-row gap-2"
 
@@ -47,7 +48,7 @@ function cardButtons(){
     return btnDiv;
 }
 
-function plantInfo(plant){
+function plantInfo(plant) {
     const divInfo = document.createElement("div");
     divInfo.className = "plant-info"
 
@@ -70,7 +71,7 @@ function plantInfo(plant){
     const prix = document.createElement("p")
     prix.className = "prix font-bold text-lg"
     prix.textContent = `${plant.price} DH`
-    
+
     const stock = document.createElement("p")
     stock.className = "stock italic text-lg"
     stock.textContent = `${plant.quantity} en stock`
@@ -84,7 +85,7 @@ function plantInfo(plant){
     return divInfo;
 }
 
-export function cardCreate(plant){
+export function cardCreate(plant) {
     const card = document.createElement("div")
     card.className = "card px-3 py-2 bg-white rounded-xl"
     card.dataset.id = plant.id
@@ -94,13 +95,13 @@ export function cardCreate(plant){
     return card;
 }
 
-export function rendrePlant(plants){
+export function rendrePlant(plants) {
     const cardSpace = document.querySelector(".card-space")
     const emptyZone = document.getElementById("zone-none")
 
     cardSpace.innerHTML = "";
 
-    if(plants.length === 0){
+    if (plants.length === 0) {
         emptyZone.classList.remove("hidden")
         return;
     }
@@ -112,25 +113,27 @@ export function rendrePlant(plants){
     });
 }
 
-export function setupCard(plants){
+export function setupCard(plants) {
     const cardSpace = document.querySelector(".card-space")
-    if(!cardSpace) return;
+    if (!cardSpace) return;
 
-    cardSpace.addEventListener("click", (e)=>{
+    cardSpace.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-action]")
-        if(!btn) return;
+        if (!btn) return;
 
         const action = btn.dataset.action
         const card = btn.closest(".card")
         const plantId = card.dataset.id;
 
-        if(action === "delete"){
+        if (action === "delete") {
             const confirm = window.confirm("Voulez-vous supprimer cette plant");
-            if(confirm){
+            if (confirm) {
                 deletePlant(plants, plantId)
             }
-        } else if (action === "edit")
-            console.log("Edit", plantId)
+        } else if (action === "edit") {
+
+            popModifier(plants, plantId)
+        }
     })
 }
 
@@ -141,14 +144,14 @@ export function creationPopup() {
         "popup-ajouter",
         "fixed",
         "inset-0",
-        "bg-black",
+        "bg-black/50",
         "flex",
         "items-center",
         "justify-center",
         "z-50"
     )
 
-    popup.innerHTML = ` <form id="form-ajouter" class="flex flex-col w-1/2 maw-w-md gap-2 p-6 bg-white border border-[#D5E0D5] rounded-2xl max-h-[90vh] overflow-y-auto">
+    popup.innerHTML = ` <form id="form-ajouter" class="flex flex-col w-full lg:w-1/2  max-w-md gap-2 p-6 bg-white border border-[#D5E0D5] rounded-2xl max-h-[90vh] overflow-y-auto">
   <h2 class="text-xl font-bold text- mb-2 text-[#2F6B3F]">Ajouter une plante</h2>
 
   <input type="text" id="name" placeholder="Nom commun" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
@@ -189,8 +192,8 @@ export function popupAjouter(plants) {
 
         const popup = creationPopup();
 
-        popup.querySelectorAll("input").forEach((i)=>{
-            i.addEventListener("input", ()=> valideForm())
+        popup.querySelectorAll("input").forEach((i) => {
+            i.addEventListener("input", () => valideForm())
         })
 
         const btnAnnuler = document.getElementById('btn-annuler')
@@ -204,12 +207,62 @@ export function popupAjouter(plants) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const isAdded =  createPlant(plants);
+            const isAdded = createPlant(plants);
 
-            if(isAdded){
+            if (isAdded) {
                 form.reset();
                 popup.remove();
             }
         })
     });
+}
+
+export function popModifier(plants, plantId) {
+    const choosedPlant = plants.find(plant => plant.id === plantId);
+    if (!choosedPlant) return;
+
+    const popup = creationPopup()
+
+    popup.querySelector("h2").textContent = "Modifier une plant"
+
+    popup.querySelector("button[type='submit']").textContent = "Modifier"
+
+    const name = document.getElementById('name')
+    const scientificName = document.getElementById('scientificName')
+    const category = document.getElementById('category')
+    const exposition = document.getElementById('exposition')
+    const prix = document.getElementById('prix')
+    const quantity = document.getElementById('quantity')
+    const image = document.getElementById('image')
+
+    name.value = choosedPlant.name
+    scientificName.value = choosedPlant.scientificName
+    category.value = choosedPlant.category
+    exposition.value = choosedPlant.exposition
+    prix.value = choosedPlant.price
+    quantity.value = choosedPlant.quantity
+    image.value = choosedPlant.image
+
+    popup.querySelectorAll("input").forEach((i) => {
+        i.addEventListener("input", () => valideForm())
+    })
+
+    const btnAnnuler = document.getElementById('btn-annuler');
+
+    btnAnnuler.addEventListener('click', () => {
+        popup.remove()
+    })
+
+    const form = document.getElementById('form-ajouter')
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault()
+
+        const isEdit = editPlant(plants, plantId);
+
+        if (isEdit) {
+            form.reset();
+            popup.remove();
+        }
+    })
 }
