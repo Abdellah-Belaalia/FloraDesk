@@ -1,5 +1,5 @@
 import { validForm } from "./validation.js"
-import { createPlant } from "./data.js"
+import { createPlant, deletePlant } from "./data.js"
 
 function cardHead(plant){
     const head = document.createElement("div");
@@ -110,6 +110,28 @@ export function rendrePlant(plants){
         const card = cardCreate(plant)
         cardSpace.appendChild(card)
     });
+}
+
+export function setupCard(plants){
+    const cardSpace = document.querySelector(".card-space")
+    if(!cardSpace) return;
+
+    cardSpace.addEventListener("click", (e)=>{
+        const btn = e.target.closest("[data-action]")
+        if(!btn) return;
+
+        const action = btn.dataset.action
+        const card = btn.closest(".card")
+        const plantId = card.dataset.id;
+
+        if(action === "delete"){
+            const confirm = confirm("Voulez-vous supprimer cette plant")
+            if(confirm){
+                deletePlant(plants, plantId)
+            }
+        } else if (action === "edit")
+            console.log("Edit", plantId)
+    })
 }
 
 export function creationPopup() {
