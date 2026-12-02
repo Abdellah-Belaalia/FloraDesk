@@ -1,3 +1,6 @@
+import { validForm } from "./validation.js"
+import { createPlant } from "./data.js"
+
 function cardHead(plant){
     const head = document.createElement("div");
     head.className = "relative"
@@ -106,5 +109,85 @@ export function rendrePlant(plants){
     plants.forEach(plant => {
         const card = cardCreate(plant)
         cardSpace.appendChild(card)
+    });
+}
+
+export function creationPopup() {
+    const popup = document.createElement('div')
+
+    popup.classList.add(
+        "popup-ajouter",
+        "fixed",
+        "inset-0",
+        "bg-black",
+        "flex",
+        "items-center",
+        "justify-center",
+        "z-50"
+    )
+
+    popup.innerHTML = ` <form action="form-ajouter" class="flex flex-col w-full maw-w-md gap-2 p-6 bg-white border border-[#D5E0D5] rounded-2xl max-h-[90vh] overflow-y-auto">
+  <h2 class="text-xl font-bold text- mb-2 text-[#2F6B3F]">Ajouter une plante</h2>
+
+  <input type="text" id="name" placeholder="Nom commun" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+  <p id="errorNom" class="text-red-500"></p>
+  <input type="text" id="scientificName" placeholder="Nom scientifique" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+  <p id="errorScientific" class="text-red-500"></p>
+  <input type="text" id="category" placeholder="Catégorie" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+  <p id="errorCategory" class="text-red-500"></p>
+  <input type="text" id="exposition" placeholder="Exposition" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+  <p id="errorExposition" class="text-red-500"></p>
+  <input type="text" id="prix" placeholder="Prix unitaire" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+  <p id="errorPrix" class="text-red-500"></p>
+  <input type="text" id="quantity" placeholder="Quantité en stock" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+  <p id="errorQuantity" class="text-red-500"></p>
+  <input type="text" id="image" placeholder="URL image (optionnelle)" class="p-2 rounded-lg border border-[#D5E0D5] outline-none">
+  <p id="errorQuantity" class="text-red-500"></p>
+
+  <div class="flex justify-end gap-2 mt-2">
+    <button type="button" id="btn-annuler" class="px-4 py-2 rounded-lg bg-gray-200 font-semibold">Annuler</button>
+    <button type="submit" class="px-4 py-2 rounded-lg bg-[#2F6B3F] font-semibold text-white">Annuler</button>
+  </div>
+
+</form>
+ `;
+
+    document.body.appendChild(popup)
+
+    return popup;
+
+}
+
+export function popupAjouter(plants) {
+    const ajouterBtn = document.getElementById('ajouter')
+
+    if (!ajouterBtn) return;
+
+    ajouterBtn.addEventListener('click', () => {
+
+        const popup = creationPopup();
+
+        popup.querySelectorAll("input").forEach((i)=>{
+            i.addEventListener("input", ()=> validForm())
+        })
+
+        const btnAnnuler = document.getElementById('btn-annuler')
+
+        btnAnnuler.addEventListener('click', () => {
+            popup.remove()
+        });
+
+        const form = document.getElementById('form-ajouter')
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const isAdded =  createPlant(plants);
+
+            if(isAdded){
+                form.reset();
+                popup.remove();
+            }
+        })
     });
 }
