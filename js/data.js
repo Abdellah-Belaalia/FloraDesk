@@ -29,7 +29,7 @@ export function createPlant(plants) {
     plants.unshift(newPlant);
     saveStorage(plants);
     rendrePlant(plants);
-    rendreCategories(plants)
+    dispalyChanges(plants)
 
     return true;
 }
@@ -69,7 +69,7 @@ export function editPlant(plants, plantId) {
 
     saveStorage(plants);
     rendrePlant(plants);
-    rendreCategories(plants);
+    dispalyChanges(plants);
 
     return true;
 }
@@ -81,6 +81,6 @@ export function deletePlant(plants, id) {
         plants.splice(plantIndex, 1)
         saveStorage(plants);
         rendrePlant(plants);
-        rendreCategories(plants);
+        dispalyChanges(plants);
     }
 }

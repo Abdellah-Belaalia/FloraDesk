@@ -1,4 +1,5 @@
 import { getData } from "./api.js"
+import { filterCategory, filterByName, sort } from "./search.js"
 import { rendrePlant, popupAjouter, setupCard, rendreCategories } from "./ui.js"
 
 
@@ -7,3 +8,6 @@ rendrePlant(plants)
 rendreCategories(plants)
 popupAjouter(plants)
 setupCard(plants)
+filterCategory(plants);
+filterByName(plants)
+sort(plants)
