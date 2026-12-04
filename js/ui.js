@@ -1,6 +1,8 @@
 import { valideForm } from "./validation.js"
 import { createPlant, deletePlant, editPlant } from "./data.js"
+import { dashbordStatistic } from "./dashbored.js";
 // import { saveStorage } from "./storage.js"
+import { getVille, getPosition } from "./api.js";
 
 function cardHead(plant) {
     const head = document.createElement("div");
@@ -290,4 +292,80 @@ export function rendreCategories(plants) {
             selecteCategory.appendChild(option)
         };
     });
+}
+
+const villeEl = document.querySelector('#ville')
+const icon = document.querySelector('#icon')
+const temp = document.querySelector('#temp')
+const vent = document.querySelector('#vent')
+const pluie = document.querySelector('#pluie')
+const probaPluie = document.querySelector('#probaPluie')
+const message = document.querySelector('#message')
+
+export async function rendreWeather(ville) {
+    const position = await getPosition(ville)
+
+    if (!position) {
+        villeEl.textContent = "Ville introuvable"
+        icon.className = ""
+        temp.textContent = ""
+        vent.textContent = ""
+        pluie.textContent = ""
+        probaPluie.textContent = ""
+        message.textContent = ""
+        return
+    };
+
+    const meteo = await getVille(position.latitude, position.longitude)
+
+    if (!meteo) return;
+
+    const current = meteo.current
+    const daily = meteo.daily
+
+    villeEl.textContent = position.name
+    weatherIcon(current.weather_code)
+    temp.textContent = `${current.temperature_2m} C°`
+    vent.textContent = `Vent : ${current.wind_speed_10m} km/h`
+    pluie.textContent = `Pluie : ${current.precipitation} mm`
+    probaPluie.textContent = `Probabilité de pluie ${daily.precipitation_probability_max[0]}%`
+
+    const arrosage = current.precipitation > 0 || Number(daily.precipitation_probability_max[0]) >= 60
+
+    if (arrosage) {
+        message.textContent = "Il pleut : n'arroser pas"
+        message.className = "text-xl font-semibold text-blue-400 border-t border-[#BBD6EE] pt-3"
+    } else {
+        message.textContent = "Temps sec : Arroser les plants"
+        message.className = "text-xl font-semibold text-[#2F6B3F] border-t border-[#BBD6EE] pt-3"
+    }
+}
+
+export function weatherIcon(code) {
+    console.log(code);
+
+    if (code === 0) {
+        icon.className = "fa-solid fa-sun text-4xl"
+        icon.style.color = "#FFD43B"
+    }
+    else if (code <= 3) {
+        icon.className = "fa-solid fa-cloud-sun text-4xl"
+        icon.style.color = "#F59E0B"
+    }
+    else if (code <= 48) {
+        icon.className = "fa-solid fa-cloud text-4xl"
+        icon.style.color = "#9CA3AF"
+    }
+    else if (code <= 67) {
+        icon.className = "fa-solid fa-cloud-rain text-4xl"
+        icon.style.color = "#3B82F6"
+    }
+    else if (code <= 82) {
+        icon.className = "fa-solid fa-cloud-sun-rain text-4xl"
+        icon.style.color = "#60A2FA"
+    }
+    else {
+        icon.className = "fa-solid fa-cloud-bolt text-4xl"
+        icon.style.color = "#4B5563"
+    }
 }

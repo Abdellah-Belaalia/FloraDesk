@@ -4,7 +4,7 @@ export function valideForm() {
     const regexCategory = /^[A-Za-zÀ-ÿ\s-]{4,40}$/;
     const regexExposition = /^[A-Za-zÀ-ÿ\s-]{4,40}$/;
     const regexQuantity = /^\d+$/;
-    const regexPrice = /^(?!0(\.0+)?$)\d+(\.\d{1,3)?$/;
+    const regexPrice = /^\d+(?:[.]\d{1,2})?$/;
     const regexUrl = /^(https?:\/\/(?:[A-Za-z0-9-.]+\.)+[A-Za-z]{2,}(?::\d{1,5})?(?:[\/?#]\S*)?)?$/;
 
     const name = document.getElementById('name')
@@ -56,7 +56,7 @@ export function valideForm() {
     if (regexPrice.test(prix.value.trim())) {
         errorPrix.textContent = ""
     } else {
-        errorPrix.textContent = "Entrer un nom valid";
+        errorPrix.textContent = "Entrer un prix valid et utiliser une point (.)";
         valide = false;
     }
 

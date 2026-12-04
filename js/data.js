@@ -1,6 +1,8 @@
 import { valideForm } from "./validation.js";
 import { saveStorage } from "./storage.js";
 import { rendrePlant } from "./ui.js";
+import { dispalyChanges } from "./search.js";
+import { dashbordStatistic } from "./dashbored.js";
 
 const DEFAULT_IMG = "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
 
@@ -30,6 +32,7 @@ export function createPlant(plants) {
     saveStorage(plants);
     rendrePlant(plants);
     dispalyChanges(plants)
+    dashbordStatistic(plants)
 
     return true;
 }
@@ -70,6 +73,7 @@ export function editPlant(plants, plantId) {
     saveStorage(plants);
     rendrePlant(plants);
     dispalyChanges(plants);
+    dashbordStatistic(plants)
 
     return true;
 }
@@ -82,5 +86,7 @@ export function deletePlant(plants, id) {
         saveStorage(plants);
         rendrePlant(plants);
         dispalyChanges(plants);
+        dashbordStatistic(plants)
+
     }
 }
