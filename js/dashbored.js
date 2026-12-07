@@ -1,4 +1,6 @@
 export function dashbordStatistic(plants){
+    console.log(plants.length);
+     plants.length
     let inStock = plants.filter((plant)=> plant.quantity > 0)
     let totalRefer = inStock.length
     document.getElementById('count-refer').textContent = totalRefer;

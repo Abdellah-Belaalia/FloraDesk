@@ -1,4 +1,4 @@
-🌿 FloraDesk — Système de Gestion d'Inventaire Horticole
+## 🌿 FloraDesk — Système de Gestion d'Inventaire Horticole
 
 FloraDesk est une application web moderne et modulaire dédiée à la gestion de stock d'une pépinière. Elle permet de suivre l'inventaire des plantes en temps réel, de calculer les indicateurs clés de performance (KPIs) et d'adapter l'arrosage grâce aux données météorologiques en direct.
 

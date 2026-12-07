@@ -1,7 +1,6 @@
 import { valideForm } from "./validation.js"
 import { createPlant, deletePlant, editPlant } from "./data.js"
 import { dashbordStatistic } from "./dashbored.js";
-// import { saveStorage } from "./storage.js"
 import { getVille, getPosition } from "./api.js";
 
 function cardHead(plant) {
@@ -107,6 +106,7 @@ export function rendrePlant(plants) {
         emptyZone.classList.remove("hidden")
         return;
     }
+    emptyZone.classList = "text-2xl bg-red-200 border border-bg-red-500 font-semibold"
     emptyZone.classList.add("hidden")
 
     plants.forEach(plant => {
@@ -301,6 +301,7 @@ const vent = document.querySelector('#vent')
 const pluie = document.querySelector('#pluie')
 const probaPluie = document.querySelector('#probaPluie')
 const message = document.querySelector('#message')
+
 
 export async function rendreWeather(ville) {
     const position = await getPosition(ville)
