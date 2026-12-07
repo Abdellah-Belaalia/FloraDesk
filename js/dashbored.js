@@ -1,6 +1,6 @@
 export function dashbordStatistic(plants){
-
-    let totalRefer = plants.length
+    let inStock = plants.filter((plant)=> plant.quantity > 0)
+    let totalRefer = inStock.length
     document.getElementById('count-refer').textContent = totalRefer;
 
     let unitValue = plants.reduce((acc, plant)=> acc + Number(plant.quantity), 0)

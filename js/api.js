@@ -5,7 +5,7 @@ export async function getData() {
         if (localStorage.getItem("dataStocked")) 
             return storage();
 
-        const res = await fetch("./data/plants.json");
+        const res = await fetch("/data/plants.json");
         if (!res.ok) {
             if(res.status === 404){
                 throw new Error("Plant introuvable (404)")
@@ -18,7 +18,6 @@ export async function getData() {
             }
         }
         const data = await res.json()
-        console.log(data)
         saveStorage(data);
         return data
     }
@@ -43,7 +42,6 @@ export async function getPosition(ville = "Safi") {
       }
     }
     const data = await res.json()
-    console.log(data)
     if (!data.results) {
       return null
     }
@@ -66,7 +64,6 @@ export async function getVille(latitude, longitude) {
     if(!res.ok) throw new Error (`Error HTPP : ${res.status}`)
 
     const data = await res.json()
-    console.log(data)
     return { current: data.current, daily: data.daily }
   }
   catch(error){

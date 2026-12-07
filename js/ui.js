@@ -55,7 +55,7 @@ function plantInfo(plant) {
     divInfo.className = "plant-info"
 
     const titre = document.createElement("h3")
-    titre.className = "font-bold"
+    titre.className = "plant-text font-bold"
     titre.textContent = plant.name
 
     const snTitre = document.createElement("p")
@@ -63,7 +63,7 @@ function plantInfo(plant) {
     snTitre.textContent = `SN : ${plant.scientificName}`
 
     const categorie = document.createElement("span")
-    categorie.className = "bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold";
+    categorie.className = "category bg-[#8B5E3C] text-white text-xs rounded-xl w-fit px-1.5 py-1 font-bold";
     categorie.textContent = plant.category;
     snTitre.appendChild(categorie)
 
@@ -342,7 +342,6 @@ export async function rendreWeather(ville) {
 }
 
 export function weatherIcon(code) {
-    console.log(code);
 
     if (code === 0) {
         icon.className = "fa-solid fa-sun text-4xl"
