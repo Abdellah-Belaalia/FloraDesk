@@ -2,8 +2,8 @@ import { saveStorage, storage } from "./storage.js"
 
 export async function getData() {
     try {
-        // if (localStorage.getItem("dataStocked"))
-        //     return storage();
+        if (localStorage.getItem("dataStocked"))
+            return storage();
 
         const res = await fetch(".public/data/plants.json");
         if (!res.ok) {
@@ -18,7 +18,7 @@ export async function getData() {
             }
         }
         const data = await res.json()
-        // saveStorage(data);
+        saveStorage(data);
         return data
     }
     catch (error) {

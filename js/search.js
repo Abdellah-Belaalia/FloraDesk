@@ -83,5 +83,6 @@ export function dispalyChanges(plants) {
     }
 
     rendrePlant(filterPlants)
+    dashbordStatistic(filterPlants)
 
 }
